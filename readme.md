@@ -1,4 +1,4 @@
-# First Python Application — FastAPI
+# Python Application — FastAPI
 
 ## Description
 
