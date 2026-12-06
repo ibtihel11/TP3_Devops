@@ -1,11 +1,11 @@
 """Small FastAPI application used for the CI/CD practical work (TP3)."""
 
+import hmac
+import os
 import socket
 
 from fastapi import FastAPI, HTTPException, Header
 from pydantic import BaseModel
-import os
-import hmac
 
 app = FastAPI()
 

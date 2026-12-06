@@ -1,4 +1,3 @@
-
 """Unit tests for the FastAPI application defined in app/main.py."""
 
 from unittest.mock import MagicMock, patch
@@ -6,7 +5,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from fastapi.testclient import TestClient
 
-import app.main as main
+from app import main
 from app.main import app
 
 client = TestClient(app)
@@ -18,6 +17,7 @@ def reset_items(monkeypatch):
     monkeypatch.setattr(
         main, "ITEMS", {1: {"name": "Item 1"}, 2: {"name": "Item 2"}}
     )
+    monkeypatch.setattr(main, "API_KEY", "mysecretkey")
 
 
 # ---------- /subtract ----------
