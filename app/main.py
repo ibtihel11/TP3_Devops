@@ -1,11 +1,37 @@
 """Small FastAPI application used for the CI/CD practical work (TP3)."""
 
+import hmac
+import os
 import socket
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Header
 from pydantic import BaseModel
 
 app = FastAPI()
+
+API_KEY = os.getenv("API_KEY", "")
+
+@app.middleware("http")
+async def add_security_headers(request, call_next):
+    """Add basic security headers to every response."""
+    response = await call_next(request)
+    response.headers["Strict-Transport-Security"] = (
+        "max-age=31536000; includeSubDomains"
+    )
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.get("/secure")
+async def secure_endpoint(api_key: str = Header(...)):
+    """Return a welcome message if the API key is valid."""
+    if not API_KEY or not hmac.compare_digest(api_key, API_KEY):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+    return {"message": "Welcome to the secure endpoint!"}
+
 
 ITEMS = {
     1: {"name": "Item 1"},

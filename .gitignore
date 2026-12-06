@@ -11,3 +11,10 @@ __pycache__/
 
 # PyCharm
 .idea/
+
+.pytest_cache/
+htmlcov/
+.coverage
+coverage.xml
+report.xml*.tar
+trivy.json
