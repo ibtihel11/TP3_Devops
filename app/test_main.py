@@ -202,3 +202,12 @@ def test_secure_missing_api_key():
     response = client.get("/secure")
 
     assert response.status_code == 422
+
+
+def test_security_headers():
+    """Test that security headers are present."""
+    response = client.get("/")
+
+    assert "max-age" in response.headers["Strict-Transport-Security"]
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    assert response.headers["Cache-Control"] == "no-store"
