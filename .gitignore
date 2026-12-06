@@ -16,4 +16,5 @@ __pycache__/
 htmlcov/
 .coverage
 coverage.xml
-report.xml
+report.xml*.tar
+trivy.json
