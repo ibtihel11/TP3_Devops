@@ -1,0 +1,4 @@
+# Faux positif : setuptools 70.3.0 provient d'un SBOM tiers embarqué dans l'image.
+# setuptools est désinstallé de l'image finale. De plus, la faille concerne
+# PackageIndex, que l'API ne utilise pas.
+CVE-2025-47273
