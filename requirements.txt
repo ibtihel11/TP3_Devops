@@ -1,5 +1,2 @@
-fastapi[standard]
-uvicorn
-pytest
-httpx
-pytest-cov
+fastapi[standard]==0.142.2
+uvicorn==0.54.0

@@ -21,7 +21,7 @@ jobs:
           python-version: "3.13"
 
       - name: Installer les dépendances
-        run: pip install -r requirements.txt pylint
+        run: pip install -r requirements-dev.txt pylint
 
       - name: Analyser la qualité du code (Pylint)
         run: pylint app
@@ -39,7 +39,7 @@ jobs:
           python-version: "3.13"
 
       - name: Installer les dépendances
-        run: pip install -r requirements.txt
+        run: pip install -r requirements-dev.txt
 
       - name: Lancer les tests
         run: python -m pytest -v --junitxml=report.xml
@@ -64,7 +64,7 @@ jobs:
           python-version: "3.13"
 
       - name: Installer les dépendances
-        run: pip install -r requirements.txt pytest-cov
+        run: pip install -r requirements-dev.txt pytest-cov
 
       - name: Calculer la couverture
         run: python -m pytest -v --cov=app --cov-report term-missing --cov-report xml:coverage.xml --cov-fail-under=90
