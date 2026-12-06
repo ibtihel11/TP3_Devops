@@ -21,8 +21,8 @@ jobs:
         run: pip install -r requirements.txt pylint
 
       - name: Analyser la qualité du code (Pylint)
-        run: pylint main.py test_main.py
-
+        run: pylint app
+        
   run-test:
     needs: pylint
     runs-on: ubuntu-latest

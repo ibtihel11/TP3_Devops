@@ -4,8 +4,21 @@ import socket
 
 from fastapi import FastAPI, HTTPException, Header
 from pydantic import BaseModel
+import os
+import hmac
 
 app = FastAPI()
+
+API_KEY = os.getenv("API_KEY", "")
+
+@app.get("/secure")
+async def secure_endpoint(api_key: str = Header(...)):
+    """Return a welcome message if the API key is valid."""
+    if not API_KEY or not hmac.compare_digest(api_key, API_KEY):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+    return {"message": "Welcome to the secure endpoint!"}
+
 
 ITEMS = {
     1: {"name": "Item 1"},
@@ -117,13 +130,3 @@ def remove_item(item_id: int):
         "item": removed,
         "developer": "Dev1",
     }
-
-@app.get("/secure")
-async def secure_endpoint(api_key: str = Header(...)):
-    if api_key != "mysecretkey":
-        raise HTTPException(
-            status_code=401,
-            detail="Unauthorized"
-        )
-
-    return {"message": "Welcome to the secure endpoint!"}

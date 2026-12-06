@@ -19,7 +19,7 @@ jobs:
     container: semgrep/semgrep
     steps:
       - uses: actions/checkout@v4
-      - run: semgrep scan --config p/python --config p/owasp-top-ten --sarif --output semgrep.sarif --error
+      - run: semgrep scan --config p/python --config p/owasp-top-ten --text --sarif-output=semgrep.sarif --error
       - uses: github/codeql-action/upload-sarif@v3
         if: always()
         with: { sarif_file: semgrep.sarif, category: semgrep }
