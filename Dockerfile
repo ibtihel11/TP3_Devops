@@ -11,7 +11,8 @@ WORKDIR /code
 COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir -r requirements.txt \
-    && pip uninstall -y setuptools wheel
+    && pip uninstall -y setuptools wheel \
+    && python -m pip uninstall -y pip
 
 # Application code
 COPY app ./app
