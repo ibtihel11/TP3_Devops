@@ -11,7 +11,7 @@ permissions:
   security-events: write
 
 env:
-  IMAGE: ghcr.io/${{ github.repository }}
+  IMAGE: ghcr.io/ibtihel11/tp3_devops
 
 jobs:
   sast-semgrep:
